@@ -1,0 +1,5 @@
+AGENTS.md
+server
+run
+build-web.sh
+internal/web/static/*

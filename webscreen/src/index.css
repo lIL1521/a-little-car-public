@@ -1,0 +1,34 @@
+/* ===== 自托管字体 ===== */
+/* Orbitron 可变字体 (400-900)，latin 子集；中文字符回退系统字体。
+   仅当页面实际用 Orbitron 渲染文本时浏览器才下载该文件，panel 不受影响。 */
+@font-face {
+  font-family: "Orbitron";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("./assets/fonts/orbitron-latin.woff2") format("woff2");
+}
+
+/* ===== Global Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+body {
+  font-family: "Orbitron", "Segoe UI", system-ui, sans-serif;
+}
+
+/* 太空主题页（Start/Login）：全屏隐藏滚动、隐藏默认光标（TechCursor 自绘） */
+body.space-mode {
+  overflow: hidden;
+  cursor: none !important;
+}

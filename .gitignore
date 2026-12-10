@@ -1,0 +1,16 @@
+.vscode
+.obsidian
+.trash
+*.log
+*.bak
+/others/iphone-sensor-proxy/sensorstream_driver/venv
+/others/iphone-sensor-proxy/sensorstream_driver/__pycache__
+*.db
+/a-little-car-control/.idea
+*.jar
+*.pid
+esp32/compile_commands.json
+AGENTS.md
+stm32/test/python-pan/run
+**/*.github*
+.pi

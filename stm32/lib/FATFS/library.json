@@ -1,0 +1,8 @@
+{
+  "name": "FATFS",
+  "version": "0.0.0",
+  "description": "ChaN FatFs vendored for a-little-car (SDIO/SD via project diskio glue). Declared so PlatformIO builds source/ into the project.",
+  "build": {
+    "srcDir": "source"
+  }
+}

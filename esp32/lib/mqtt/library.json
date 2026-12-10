@@ -1,0 +1,14 @@
+{
+  "name": "esp-mqtt",
+  "version": "1.0.0",
+  "build": {
+    "srcDir": ".",
+    "srcFilter": [
+      "+<mqtt_client.c>",
+      "+<lib/mqtt_msg.c>",
+      "+<lib/platform_esp32_idf.c>",
+      "+<lib/mqtt_outbox/*.c>",
+      "+<lib/mqtt_utils/*.c>"
+    ]
+  }
+}

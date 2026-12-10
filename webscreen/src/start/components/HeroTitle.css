@@ -1,0 +1,175 @@
+/* ===== Title Container ===== */
+.title-container {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.main-title {
+  font-family: "Orbitron", sans-serif;
+  font-size: 6rem;
+  font-weight: 550;
+  letter-spacing: 0.25em;
+  margin: 0 0 0.5rem 0;
+  color: transparent;
+  position: relative;
+  -webkit-text-stroke: 2px rgba(168, 85, 247, 0.1);
+  text-shadow: 0 0 2px rgba(146,112,226,0), 0 0 15px rgba(168, 82, 221, 0.59), 0 0 14px rgba(0,0,0,.37), 0 0 21px rgba(163,126,248,.19);
+  animation:
+    techGlow 4s ease-in-out infinite,
+    techFlicker 6s linear infinite,
+    techPulse 2s ease-in-out infinite alternate;
+  overflow: hidden;
+}
+
+.main-title::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -50px;
+  right: -50px;
+  height: 4px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(168, 85, 247, 0.3) 20%,
+    rgba(168, 85, 247, 1) 50%,
+    rgba(168, 85, 247, 0.3) 80%,
+    transparent 100%);
+  box-shadow:
+    0 0 10px rgba(168, 85, 247, 0.8),
+    0 0 20px rgba(139, 92, 246, 0.4),
+    0 0 30px rgba(192, 132, 252, 0.2);
+  animation: scanLine 3s linear infinite;
+  z-index: 1;
+}
+
+.sub-title {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 400;
+  font-size: 3.5rem;
+  letter-spacing: 0.05em;
+  margin: 0;
+  background: linear-gradient(180deg, #fff, #eccbf5 50%, #dc78f8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow:
+    0 0 1px rgba(255, 255, 255, 0.6),
+    0 0 2px rgba(255, 255, 255, 0.4),
+    0 0 3px rgba(255, 255, 255, 0.2),
+    0 0 4px rgba(200, 191, 211, 0.2);
+  -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.6);
+  animation: subtitleGlow 3s ease-in-out infinite;
+}
+
+@keyframes techGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 2px rgba(146,112,226,0),
+      0 0 15px rgba(168, 82, 221, 0.59),
+      0 0 14px rgba(0,0,0,.37),
+      0 0 21px rgba(163,126,248,.19);
+    filter: drop-shadow(0 0 3px rgba(168, 85, 247, 0.4));
+  }
+  25% {
+    text-shadow:
+      0 0 5px rgba(192, 132, 252, 0.3),
+      0 0 20px rgba(168, 82, 221, 0.8),
+      0 0 14px rgba(0,0,0,.37),
+      0 0 30px rgba(139, 92, 246, 0.4);
+    filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.6));
+  }
+  50% {
+    text-shadow:
+      0 0 8px rgba(192, 132, 252, 0.5),
+      0 0 25px rgba(168, 82, 221, 1),
+      0 0 14px rgba(0,0,0,.37),
+      0 0 40px rgba(139, 92, 246, 0.6);
+    filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.8));
+  }
+  75% {
+    text-shadow:
+      0 0 5px rgba(192, 132, 252, 0.3),
+      0 0 20px rgba(168, 82, 221, 0.8),
+      0 0 14px rgba(0,0,0,.37),
+      0 0 30px rgba(139, 92, 246, 0.4);
+    filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.6));
+  }
+}
+
+@keyframes techFlicker {
+  0%, 90%, 100% { opacity: 1; }
+  91%, 94%, 96%, 98% { opacity: 0.7; }
+  92%, 95%, 97%, 99% { opacity: 1; }
+}
+
+@keyframes techPulse {
+  0% {
+    -webkit-text-stroke-width: 2px;
+    letter-spacing: 0.25em;
+  }
+  100% {
+    -webkit-text-stroke-width: 3px;
+    letter-spacing: 0.28em;
+  }
+}
+
+@keyframes scanLine {
+  0% { top: -10px; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 120px; opacity: 0; }
+}
+
+@keyframes subtitleGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 2px rgba(242, 135, 252, 0.2),
+      0 0 4px rgba(242, 255, 255, 0.4),
+      0 0 6px rgba(255, 255, 255, 0.2),
+      0 0 8px rgba(200, 191, 211, 0.2);
+    filter: brightness(1);
+  }
+  50% {
+    text-shadow:
+      0 0 2px rgba(255, 255, 255, 0.8),
+      0 0 4px rgba(255, 255, 255, 0.6),
+      0 0 6px rgba(255, 255, 255, 0.4),
+      0 0 8px rgba(200, 191, 211, 0.3);
+    filter: brightness(1.1);
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .title-container {
+    bottom: 12%;
+  }
+
+  .main-title {
+    font-size: 2.5rem;
+    letter-spacing: 0.15em;
+    -webkit-text-stroke: 0.8px rgba(255, 255, 255, 0.8);
+  }
+
+  .sub-title {
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+    -webkit-text-stroke: 0.4px rgba(255, 255, 255, 0.6);
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+  }
+
+  .sub-title {
+    font-size: 1rem;
+  }
+}

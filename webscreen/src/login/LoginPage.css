@@ -1,0 +1,214 @@
+
+.login-page {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: auto;
+  color: #fff;
+  /* 背景色由粒子背景复刻的示例文件而来（#00356B），three.js 画布叠加其上 */
+  background: #00356b;
+  font-family: "Orbitron", "Segoe UI", system-ui, sans-serif;
+  animation: interface-slide-left 0.75s cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+
+/* 整个界面左滑入场 */
+@keyframes interface-slide-left {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* 返回主页：反向动画，整体右滑退场 */
+.login-page.is-exiting {
+  animation: interface-slide-right 0.7s cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+@keyframes interface-slide-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* --- 顶部栏：返回 + 切换入口 --- */
+.login-top {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(0.8rem, 3vh, 1.4rem) clamp(1rem, 4vw, 3rem);
+}
+
+.back-entry {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: clamp(0.8rem, 1.6vw, 0.95rem);
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  /* 等整体界面左滑入场（0.75s）结束后再向右滑入 */
+  animation: back-slide-right 0.75s cubic-bezier(0.77, 0, 0.175, 1) 0.8s both;
+}
+.back-entry:hover {
+  color: #fff;
+}
+
+/* 返回首页：界面左滑入场时从左侧向右滑入 */
+@keyframes back-slide-right {
+  from {
+    transform: translateX(-130%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* --- 登录窗口区域（z-index 高于粒子画布，内容始终在前）--- */
+.doors {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+}
+
+.door {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: min(64vh, 520px);
+  /* 深色不透明底：遮挡背后粒子，保证登录内容明显位于三角形之前 */
+  background: rgba(6, 18, 44, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+}
+.door-form {
+  flex: 0 1 clamp(300px, 42vw, 460px);
+  border-radius: 1.2rem;
+  /* 登录窗口浮出：从底部浮起 + 轻微放大入场 */
+  animation: window-float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+/* 登录窗口浮出入场动画 */
+@keyframes window-float-up {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --- 登录表单（应用注册格式）--- */
+.login-form {
+  width: 100%;
+  max-width: 320px;
+  padding: clamp(1.2rem, 4vh, 2.5rem) clamp(1rem, 3vw, 2rem);
+  text-align: center;
+}
+.login-form h2 {
+  margin-bottom: 1.4rem;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-weight: normal;
+  letter-spacing: 0.35em;
+}
+.login-form label {
+  display: block;
+  margin: 1.3rem auto 0;
+  text-align: center;
+}
+.login-form label span {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+.login-form input {
+  display: block;
+  width: 100%;
+  padding: 0.45em 0;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: center;
+  outline: none;
+}
+.login-form input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+.login-form input:focus {
+  border-bottom-color: #d4af7a;
+}
+
+.login-error {
+  margin: 1rem auto 0;
+  max-width: 280px;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: #ff8a80;
+}
+
+.submit {
+  display: block;
+  width: min(100%, 240px);
+  margin: 1.8rem auto 0;
+  padding: 0.75em 0;
+  border: none;
+  border-radius: 999px;
+  background: #d4af7a;
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.2s;
+}
+.submit:hover {
+  filter: brightness(1.12);
+}
+.submit:active {
+  transform: scale(0.98);
+}
+.submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* --- 底部文字 --- */
+.login-footer {
+  position: relative;
+  z-index: 1;
+  padding: clamp(0.8rem, 3vh, 1.4rem);
+  text-align: center;
+  font-size: clamp(0.65rem, 1.4vw, 0.78rem);
+  letter-spacing: 0.25em;
+  color: rgba(255, 255, 255, 0.45);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: footer-pop 0.6s ease 0.5s forwards;
+}
+
+@keyframes footer-pop {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+

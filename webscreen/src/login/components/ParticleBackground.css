@@ -1,0 +1,26 @@
+/* 登录页粒子背景：铺满整个登录页、位于内容之下，不拦截点击 */
+.particle-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* 左滑入场动画（0.75s）结束后再缓入，避免粒子背景突然硬出现 */
+  opacity: 0;
+  animation: particle-fade-in 1.5s ease 0.75s both;
+}
+
+@keyframes particle-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.particle-bg canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0; /* 画布始终垫底，内容层永远在其上 */
+  display: block;
+}

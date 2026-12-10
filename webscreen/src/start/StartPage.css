@@ -1,0 +1,8 @@
+/* ===== Background Gradient ===== */
+.bg-gradient {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(99, 102, 241, 0.25), transparent 70%);
+  pointer-events: none;
+}

@@ -1,0 +1,13 @@
+source /home/car/venv/bin/activate
+cd /mnt/Car/sensorstream_driver
+
+while true; do
+    timeout 1 cat /dev/location > /dev/null 2>&1
+    sleep 3
+done &
+
+#python main.py --wifi-port 5678 --api-port 8098 --udp-forward --mdns-service archlinux.local --udp-port 5567
+
+python main.py --wifi-port 5678 --api-port 8098 --udp-forward --with-search 11235 --udp-port 61913
+
+/home/admin1/Downloads/bac/vscode/a-little-car/others/iphone-sensor-proxy/sensorstream_driver/venv/bin/python  main.py --wifi-port 5678 --api-port 8098 --udp-forward --with-search 11235 --udp-port 61913

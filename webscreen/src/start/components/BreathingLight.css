@@ -1,0 +1,119 @@
+/* ===== Breathing Light ===== */
+.breathing-container {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  height: 60px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.breathing-light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(139, 92, 246, 0.3) 15%,
+    rgba(139, 92, 246, 0.8) 25%,
+    rgba(168, 85, 247, 1) 40%,
+    rgba(192, 132, 252, 1) 50%,
+    rgba(168, 85, 247, 1) 60%,
+    rgba(139, 92, 246, 0.8) 75%,
+    rgba(139, 92, 246, 0.3) 85%,
+    transparent 100%);
+  animation: breathe 3s ease-in-out infinite;
+  clip-path: ellipse(200px 2px at center);
+}
+
+.breathing-light::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 20px;
+  background: radial-gradient(ellipse,
+    rgba(168, 85, 247, 0.4) 0%,
+    rgba(139, 92, 246, 0.25) 30%,
+    rgba(124, 58, 237, 0.1) 60%,
+    transparent 100%);
+  border-radius: 50px;
+  animation: breatheGlow 3s ease-in-out infinite;
+  filter: blur(8px);
+}
+
+.breathing-light::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 15%,
+    rgba(255, 255, 255, 0.6) 25%,
+    rgba(255, 255, 255, 1) 50%,
+    rgba(255, 255, 255, 0.6) 75%,
+    rgba(255, 255, 255, 0.2) 85%,
+    transparent 100%);
+  border-radius: 1px;
+  animation: breatheCore 3s ease-in-out infinite;
+  filter: blur(1px);
+  clip-path: ellipse(100px 1px at center);
+}
+
+@keyframes breathe {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scaleX(0.8) scaleY(1.0);
+    filter: brightness(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scaleX(1.2) scaleY(1.5);
+    filter: brightness(1.3);
+  }
+}
+
+@keyframes breatheGlow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+}
+
+@keyframes breatheCore {
+  0%, 100% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scaleX(0.7) scaleY(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scaleX(1.1) scaleY(1.2);
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .breathing-container {
+    width: 300px;
+    bottom: 8%;
+  }
+
+  .breathing-light {
+    width: 300px;
+  }
+}

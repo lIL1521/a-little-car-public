@@ -1,0 +1,53 @@
+
+# 计算模块测试 (native 主机侧)
+
+计算部分当前**不进入主循环**：`fp_calc.cpp` 由 `FP_CALC_ENABLE`（默认 0）整体关闭，
+只保留薄胶水（读 `g_spi_sensor` / `g_uart_move`，写 `g_fp_out`）。
+纯计算模块放在 `src/fuction/calculate/`，按类别拆分，不依赖 HAL/Arduino/FreeRTOS。
+
+## 运行
+
+```bash
+/home/admin1/.platformio/penv/bin/pio test -e native
+```
+
+只跑某个类别：
+
+```bash
+/home/admin1/.platformio/penv/bin/pio test -e native -f test_calc_battery
+```
+
+## 模块与用例
+
+| 模块 | 头文件 | 测试 | 用例/断言 | 关键边界 |
+|---|---|---|---|---|
+| 电池容量/功率 | `include/calc/battery_calc.h` | `test/test_calc_battery` | 20 / 65 | NaN/Inf、单路突降零、全零空载、电压塌陷/离群、dt=0/超大、容量钳位、自适应间隔、剩余时间预测 |
+| 运动学 | `include/calc/motion_calc.h` | `test/test_calc_motion` | 11 / 57 | dt=0、计数跳变、配置非法、差速/转向饱和、NaN/NULL |
+| PID | `include/calc/pid_calc.h` | `test/test_calc_pid` | 10 / 33 | 微分先行、条件抗饱和、积分限幅、输出限幅交换、dt<=0、NaN/Inf |
+| 姿态 | `include/calc/attitude_calc.h` | `test/test_calc_attitude` | 14 / 42 | 零/NaN 四元数、零加速度、dt=0、模长保持、修正方向 |
+| GPS | `include/calc/geo_calc.h` | `test/test_calc_geo` | 7 / 21 | 同点、正北/正东、对跖点、NaN/纬度越界/NULL 输出 |
+| 车辆模型 | `include/calc/vehicle_model.h` | `test/test_calc_vehicle` | 19 / 73 | 直线计数、圆环闭合、阿克曼内外轮、差速降级、轮速回算、速度 PID 闭环、指令/反馈/总线/IMU 故障、电池自适应 dt、齿条齿轮回程 |
+| 跨模块压力 | 上述全部 | `test/test_calc_edge` | 6 / 32 | 伪随机 NaN/Inf/极大值/零值注入、突然归零序列 |
+| CSV 数据集回放 | `include/calc/csv_replay.h` | `test/test_calc_dataset` | 6 / 65 | 真实录制 `python-pan/records/*.csv` 7 字节分块增量喂入、行内显式时区偏移、文件名本地戳 UTC+8 对齐、字母/NaN/未知列/缺列/非法时间/超长行/结尾截断 |
+
+### 数据集回放约定
+
+- 数据集取 `test/python-pan/records/` 下第一个 `pan_*.csv`，路径来自 `-DPIO_PROJECT_DIR`，不写死文件名。
+- 时区：行内 `utc` 必须带 `Z`/`+HH:MM`；无偏移直接判脏。本地化统一 `CSV_REPLAY_LOCAL_OFFSET_S = +8h`（对齐 `timeshow.cpp`），不用宿主时区。
+- 脏行只计数跳过（`CsvReplayState_t.dirty_count`），不得污染已回放状态；未如 `events` 词元前向兼容忽略。
+
+## 新增一类计算
+
+1. 在 `include/` 加纯 C 头文件（只依赖 `stdint/stdbool/math`）。
+2. 在 `src/fuction/calculate/` 加 `.c` 实现，不 include HAL/Arduino/FreeRTOS。
+3. 在 `platformio.ini` 的 `[env:native] build_src_filter` 追加该 `.c`。
+4. 新建 `test/test_calc_<类别>/test_main.cpp`，用 Unity 写正常 + 边界 + 异常用例。
+5. 需要接入固件时，再由 `fp_calc.cpp` 一类薄胶水读取全局并调用，保持纯函数可测。
+
+## 硬件参数备注
+
+- 后二驱动：JGB37-520，减速比 18.8，空载 530 rpm，带霍尔轮速。
+- 前转向：N20，减速比 42，空载 381 rpm，无轮速，仅 INA226。
+- 齿条：模数 0.5，长度 63 mm，齿轮直径/齿数待定。
+- INA226：R_SHUNT=0.1Ω，Current_LSB=0.05mA，CAL=0x03C5。
+

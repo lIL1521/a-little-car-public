@@ -1,0 +1,6 @@
+# Core dependency: pure-Python QR code generation (optional — banner falls back gracefully)
+# Install with: pip install -r requirements.txt
+qrcode>=7.0
+
+# REST API dashboard (optional — add --api-port 8080 to enable)
+flask>=3.0

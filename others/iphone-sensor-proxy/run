@@ -1,0 +1,1 @@
+/home/admin1/Downloads/bac/vscode/a-little-car/others/iphone-sensor-proxy/sensorstream_driver/venv/bin/python  /home/admin1/Downloads/bac/vscode/a-little-car/others/iphone-sensor-proxy/sensorstream_driver/main.py --wifi-port 5678 --api-port 8098 --udp-forward --with-search 11235 --udp-port 61913
